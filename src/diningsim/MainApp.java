@@ -20,10 +20,12 @@ import javafx.scene.control.CheckBox; // Same for tickable boxes here
 import javafx.scene.control.Label; // Plain text to specify things
 import javafx.scene.control.ScrollPane; //A scrollable area of the interface
 import javafx.scene.control.Spinner;
+import javafx.scene.control.TextArea; 
 import javafx.scene.control.TextField; // A box to input text
 import javafx.scene.control.TitledPane; // A box or section with a heading/title
 import javafx.scene.layout.BorderPane; // Has border area slots
 import javafx.scene.layout.HBox; // Places the items in a horizontal row
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox; // Stacks the items vertically / in a column
 import javafx.stage.Stage; // The simulation window itself
 import javafx.util.Duration; // This is a time length (example 1000 ms or 1s)
@@ -58,6 +60,7 @@ public class MainApp extends Application {
     private Label totalServedLabel;
     private Label avgWaitLabel;
     private Label statusLabel;
+    private TextArea logArea;
     // Indicates at the bottom whether the simulation is running or not
     private Button startButton;
     private Button stopButton;
@@ -99,7 +102,7 @@ public class MainApp extends Application {
         // Each build method returns one finished panel
         // The center is a VBox aka vertical box stacking the Queue Status panel above the
         // the statistics panel
-        root.setCenter(new VBox(15, buildQueuePanel(), buildStatsPanel()));
+        root.setCenter(new VBox(15, buildQueuePanel(), buildStatsPanel(), buildLogPanel()));
         // Places the Start/Stop bar at the bottom
         root.setBottom(buildControlBar());
 
@@ -228,6 +231,21 @@ public class MainApp extends Application {
 
     }
 
+    // a panel that shows the log of orders
+    private Node buildLogPanel() {
+        logArea = new TextArea();
+        logArea.setEditable(false);
+        logArea.setWrapText(true);
+        logArea.setPrefRowCount(8);
+        logArea.setMaxHeight(Double.MAX_VALUE);
+
+        TitledPane panel = new TitledPane("Order Log", logArea);
+        panel.setCollapsible(false);
+        panel.setMaxHeight(Double.MAX_VALUE);
+        VBox.setVgrow(panel, Priority.ALWAYS); 
+        return panel;
+}
+
     private Node buildControlBar() {
     startButton = new Button("Start Simulation");
     // method in simulation that calls start()
@@ -279,7 +297,7 @@ public class MainApp extends Application {
 
         try {
             Order order = simulation.placeOrderFor(nameField.getText(), studentId, chosen);
-            statusLabel.setText("Order " + order.getOrderId() + " placed for " + order.getStudent().getName());
+            addToLog(order);
             clearForm();
             refreshDisplay();
         } catch (IllegalArgumentException ex) {
@@ -287,6 +305,15 @@ public class MainApp extends Application {
         
         }
 
+    }
+
+    // Adds a new order entry to the log area at the top, so that the most recent order is always visible
+    private void addToLog(Order order) {
+        String entry = "Order " + order.getOrderId() + " placed for " + order.getStudent().getName()
+        + " -- Items: " + order.getItemsOrdered()
+        + " (GH₵" + String.format("%.2f", order.getTotalPrice()) + ")\n\n";
+        logArea.insertText(0, entry);
+        logArea.setScrollTop(0);
     }
 
     private void refreshDisplay() {
