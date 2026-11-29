@@ -8,5 +8,16 @@ package diningsim;
  * This is the slowest counter in the dining hall, as it has the highest service rate.
  */
 
-public class MealsCounter {
+public class MealsCounter extends Counter {
+    
+    public MealsCounter(String counterId) {
+        super(counterId, Constants.MEALS);
+    }
+
+    @Override
+    public int calculateServiceTime(Order order) {
+        int quantity = order.getTotalQuantityForCurrentCounter();
+        return quantity * Constants.MEALS_RATE;    
+    }
+    
 }
