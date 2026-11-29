@@ -9,7 +9,6 @@ package diningsim;
  */
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -107,7 +106,7 @@ public class Simulation {
     }
 
     public double getOverallAverageWaitingTime(){
-        return queueManager.getOverallAverageWaititngTime();
+        return queueManager.getOverallAverageWaitingTime();
     }
 
     public double getAverageWaitingTime(String type){
