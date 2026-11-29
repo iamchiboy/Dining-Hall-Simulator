@@ -105,7 +105,7 @@ total = total + quantity;
 }
 return total;
 }
-}
+
 
 //moves the order on to the next visit in its sequence
 public void advanceToNextCounter(){
@@ -153,7 +153,7 @@ public void setEnqueueTime(int time){
     this.enqueueTime = time;
 }
 
-
+}
 
 
 
