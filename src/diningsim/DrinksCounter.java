@@ -16,7 +16,6 @@ public class DrinksCounter extends Counter{
 
     @Override
     public int calculateServiceTime(Order order) {
-        // Service time for drinks is 1 minute per item
         int quantity = order.getTotalQuantityForCurrentCounter();
         return quantity * Constants.DRINKS_RATE;    
 
