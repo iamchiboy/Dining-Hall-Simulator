@@ -146,6 +146,18 @@ public class Order {
         return enqueueTime;
     }
 
+    //get items ordered
+    public String getItemsOrdered() {
+        StringBuilder text = new StringBuilder();
+    for (Map.Entry<MenuItem, Integer> entry : items.entrySet()) {
+        if (text.length() > 0) {
+            text.append(", ");
+        }
+        text.append(entry.getValue()).append(" x ").append(entry.getKey().getName());
+    }
+    return text.toString();
+}
+
     public void setEnqueueTime(int time) {
         this.enqueueTime = time;
     }
