@@ -117,18 +117,23 @@ public class Simulation {
     public String getSummaryReport(){
         StringBuilder report = new StringBuilder();
         report.append("Simulated time: ").append(clock).append(" min\n");
-        report.append("Students served: ").append(totalStudentsServed).append("\n");
+        report.append("Total Students served: ").append(totalStudentsServed).append("\n");
+        report.append(String.format("Overall average wait: %.1f min", getOverallAverageWaitingTime()));
 
+        report.append("\n\nCounter statistics:\n");
         for (Counter counter: queueManager.getAllCounters()){
             report.append(counter.getType())
-                    .append(" - Avg wait: ")
+                    .append("\n - Avg wait: ")
                     .append(String.format("%.1f", counter.calculateAverageWaitingTime()))
-                    .append(" min, Queue length: ")
+                    .append(" min\n - Queue length: ")
                     .append(counter.getQueueLength())
-                    .append("\n");
+                    .append("\n - Students served: ")
+                    .append(counter.getVisitsCompleted())
+                    .append("\n\n");
+                    
         }
 
-        report.append(String.format("Overall average wait: %.1f min", getOverallAverageWaitingTime()));
+        
         return report.toString();
     }
 

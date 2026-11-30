@@ -21,6 +21,7 @@ public abstract class Counter{
     private int minutesLeft;
     private int totalWaitingTime;
     private int visitsStarted;
+    private int visitsCompleted;
 
     protected Counter(String counterId, String type) {
         this.counterId = counterId;
@@ -57,6 +58,7 @@ public abstract class Counter{
         if (minutesLeft <= 0) {
             Order finished = currentOrder;
             currentOrder = null;
+            visitsCompleted++;
             return finished;
         }
 
@@ -86,6 +88,10 @@ public abstract class Counter{
 
     public int getVisitsStarted() {
         return visitsStarted;
+    }
+
+    public int getVisitsCompleted() {
+        return visitsCompleted;
     }
 
     public String getCounterId() {
