@@ -51,6 +51,7 @@ public class MainApp extends Application {
     private TextArea logArea;
     private Button startButton;
     private Button stopButton;
+    private Button sampleButton;
     private Timeline timeline;
 
     public static void main(String[] args) {
@@ -204,8 +205,10 @@ public class MainApp extends Application {
     stopButton.setOnAction(e -> handleStop());
     stopButton.setDisable(true);
     statusLabel = new Label("Simulation Ready...");
+    sampleButton = new Button("Load Sample Data");
+    sampleButton.setOnAction(e -> loadSampleOrder());
 
-    HBox bar = new HBox(15, new Label("Simulation Control:"), startButton, stopButton, statusLabel);
+    HBox bar = new HBox(15, new Label("Simulation Control:"), startButton, stopButton, statusLabel, sampleButton);
     bar.setPadding(new Insets(10));
     bar.setAlignment(Pos.CENTER_LEFT);
     return bar;
@@ -302,6 +305,42 @@ public class MainApp extends Application {
     }
 
 
+    // Loads sample orders from SampleData.ORDERS
+    private void loadSampleOrder(){
+        for(String[] row: SampleData.ORDERS){
+            String name = row[0];
+            String id = row[1];
+            Map<MenuItem, Integer> chosen = new LinkedHashMap<>();
+            for(int i=2; i<row.length; i++){
+                int t = row[i].indexOf(':');
+                String itemId = row[i].substring(0, t);
+                int quantity = Integer.parseInt(row[i].substring(t + 1));
+                MenuItem item = findMenuItem(itemId);
+                if(item != null){
+                    chosen.put(item, quantity);
+                }
+            }
+            try{
+                Order order = simulation.placeOrderFor(name, id, chosen);
+                addToLog(order);
+            } catch (IllegalArgumentException ex) {
+                showError(ex.getMessage());
+            }
+        }
+
+        sampleButton.setDisable(true);
+        statusLabel.setText("Sample data loaded: " + SampleData.ORDERS.length + " students");
+        refreshDisplay();
+    }
+
+    private MenuItem findMenuItem(String itemId) {
+    for (MenuItem item : menu) {
+        if (item.getItemId().equals(itemId)) {
+            return item;
+        }
+    }
+    return null;
+}
 
 
 }
