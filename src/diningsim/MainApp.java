@@ -1,111 +1,80 @@
 package diningsim;
 
-import java.util.ArrayList; //ready-made type of list basically
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List; // for ordered collections of data
-import java.util.Map; //Stores pairs like a dictionary, key to value
+import java.util.List; 
+import java.util.Map; 
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Application; //The base class that turns this
-//class into the JavaFX program
-import javafx.geometry.Insets; // The padding around the things on the window
-import javafx.geometry.Pos; // Alignments, either left, right, or center
-import javafx.scene.Node; //Basically anything we will be able to see
-// Our panel method will return this
-import javafx.scene.Scene; // What is inside the window
-import javafx.scene.control.Alert; // This allows for pop ups to prompt the user
-import javafx.scene.control.Button; // Allows for buttons
-import javafx.scene.control.CheckBox; // Same for tickable boxes here
-import javafx.scene.control.Label; // Plain text to specify things
-import javafx.scene.control.ScrollPane; //A scrollable area of the interface
+import javafx.application.Application; 
+import javafx.geometry.Insets; 
+import javafx.geometry.Pos; 
+import javafx.scene.Node; 
+import javafx.scene.Scene; 
+import javafx.scene.control.Alert; 
+import javafx.scene.control.Button; 
+import javafx.scene.control.CheckBox; 
+import javafx.scene.control.Label; 
+import javafx.scene.control.ScrollPane; 
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextArea; 
-import javafx.scene.control.TextField; // A box to input text
-import javafx.scene.control.TitledPane; // A box or section with a heading/title
-import javafx.scene.layout.BorderPane; // Has border area slots
-import javafx.scene.layout.HBox; // Places the items in a horizontal row
+import javafx.scene.control.TextField; 
+import javafx.scene.control.TitledPane; 
+import javafx.scene.layout.BorderPane; 
+import javafx.scene.layout.HBox; 
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox; // Stacks the items vertically / in a column
-import javafx.stage.Stage; // The simulation window itself
-import javafx.util.Duration; // This is a time length (example 1000 ms or 1s)
+import javafx.scene.layout.VBox; 
+import javafx.stage.Stage; 
+import javafx.util.Duration; 
 
+/**
+ * MainApp
+ * This is the main application class for the Dining Hall Queue Simulator.
+ * It sets up the GUI, handles user interactions, and manages the simulation.
+ */
 
-// Application is from JavaFX, therefore MainApp is a JavaFX application
-// JavaFX can open windows and etc. so now can MainApp
-// Application has a method called start(Stage) which would have to be written
 public class MainApp extends Application {
-    private Simulation simulation; // This is the engine, empty(null) until
-    // the start method creates it
-    private List<MenuItem> menu = new ArrayList<>(); // This is the menu aka
-    // the list of 12 food items, the list only accepts menu items
-    private Map<MenuItem, CheckBox> checkBoxes = new LinkedHashMap<>();
-    // Like a dictionary that maps specific checkbxes to specific menu items
-    // the checkbox is a value and MenuItem is the key
-    private Map<MenuItem, Spinner<Integer>> spinners = new LinkedHashMap<>();
-    // the spinners map/dictionary sets Spinner<Integer> as the value and
-    // MenuItem as the key, where Spinner is a GUI control that lets a user
-    // choose a value by clicking up/down arrows like amount, in this case the 
-    // Spinner only accepts integer values
-    private List<MenuItem> tickOrder = new ArrayList<>();
-    // This is a ordered list of the sequence of how items were ticked, this is
-    // important because it will determine the counter order (based on what was 
-    // ticked first), maps dont remember order, lists do
 
+    private Simulation simulation; 
+    private List<MenuItem> menu = new ArrayList<>(); 
+
+    private Map<MenuItem, CheckBox> checkBoxes = new LinkedHashMap<>();
+    private Map<MenuItem, Spinner<Integer>> spinners = new LinkedHashMap<>();
+    private List<MenuItem> tickOrder = new ArrayList<>();
     private Map<String, Label> queueLabels = new LinkedHashMap<>();
-    // the map called queueLabels that maps the labels "Meals", "Drinks", "Pastries"
-    // to the "in queue" number under each counter 
     private TextField nameField;
     private TextField idField;
     private Label totalServedLabel;
     private Label avgWaitLabel;
     private Label statusLabel;
     private TextArea logArea;
-    // Indicates at the bottom whether the simulation is running or not
     private Button startButton;
     private Button stopButton;
     private Timeline timeline;
+
     public static void main(String[] args) {
         launch(args);
     }
-    // The start(Stage) method was an abstarct method from the Application class
-    // until we implement it the MainApp class would have an error or underline red
+   
     @Override
-    // The Stage stage parameter is the empty window JavaFX hands us
-    // Stage is the data type, stage is the name of the parameter
     public void start(Stage stage) {
-        // new QueueManager() builds the three counters (meals, drinks and pastries)
-        // new Simulation (...) is the engine that recieves the queue manager, and
-        // stores it in a simulation field
         simulation = new Simulation(new QueueManager()); 
-        menu = createMenu(); // fills the menu list, before order panel is built
-        // This timeline basically means every 1 second run the code e -> {...}
-        // which is a lambda aka a small unnamed function
+        menu = createMenu(); 
         timeline = new Timeline(new KeyFrame(Duration.millis(Constants.TICK_MILLIS), e -> {
-            //Each tick calls the function below which moves the simulated
-            // clock forward by one minute
             simulation.tick();
-            //This function wredraws the numbers
             refreshDisplay();
-
         }));
-        // INDEFINITE means it repeats forever
+        // repeats forever
         timeline.setCycleCount(Timeline.INDEFINITE);
 
         Label title = new Label("Dining Hall Queue Simulator - Akonor Cafeteria, Ashesi University");
-        // root is the container for all the parts (top, left,center) of the window
         BorderPane root = new BorderPane();
-        // Insets adds a 15 px margin arounf the edges
         root.setPadding(new Insets(15));
         root.setTop(title);
         root.setLeft(buildOrderPanel());
-        // Each build method returns one finished panel
-        // The center is a VBox aka vertical box stacking the Queue Status panel above the
-        // the statistics panel
         root.setCenter(new VBox(15, buildQueuePanel(), buildStatsPanel(), buildLogPanel()));
-        // Places the Start/Stop bar at the bottom
         root.setBottom(buildControlBar());
-
         stage.setScene(new Scene(root, 1000, 700));
         stage.setTitle("Dining Hall Queue Simulator");
         stage.show();
@@ -113,46 +82,23 @@ public class MainApp extends Application {
 
     }
 
+
     @Override
     public void stop() {
-        // This is what Java calls when the window closes, stopping the timer
         timeline.stop();
     }
 
-    // only MainApp can call this method
-    private List<MenuItem> createMenu() {
-        // makes an empty list called list (a list is unordered)
-        List<MenuItem> list = new ArrayList<>();
-        list.add(new MenuItem("M01", "Jollof Rice", 25.00, Constants.MEALS));
-        list.add(new MenuItem("M02", "Waakye", 22.00, Constants.MEALS));
-        list.add(new MenuItem("M03", "Fried Rice & Chicken", 30.00, Constants.MEALS));
-        list.add(new MenuItem("M04", "Banku & Tilapia", 35.00, Constants.MEALS));
-        list.add(new MenuItem("M05", "Water", 3.00, Constants.DRINKS));
-        list.add(new MenuItem("M06", "Sobolo", 8.00, Constants.DRINKS));
-        // This appends each item to the list
-        list.add(new MenuItem("M07", "Fruit Juice", 10.00, Constants.DRINKS));
-        list.add(new MenuItem("M08", "Lemonade", 8.00, Constants.DRINKS));
-        list.add(new MenuItem("M09", "Meat Pie", 12.00, Constants.PASTRIES));
-        list.add(new MenuItem("M10", "Doughnut", 5.00, Constants.PASTRIES));
-        list.add(new MenuItem("M11", "Sausage Roll", 8.00, Constants.PASTRIES));
-        list.add(new MenuItem("M12", "Chicken Pie", 14.00, Constants.PASTRIES));
-        // this gives us the finished list
-        return list;
-    }
 
-    // A node is anything you can draw???
+    //a panel that allows the user to place an order
     private Node buildOrderPanel() {
         nameField = new TextField();
         nameField.setPromptText("Enter your name...");
         idField = new TextField();
-        // Grey indication to enter 8 digits
         idField.setPromptText("8 digits");
-        // only allows input of 8 digits
         idField.setPrefColumnCount(8);
-        // adds STU- to the entered student ID
         HBox idRow = new HBox(5, new Label(Constants.STUDENT_ID_PREFIX), idField);
-        // itemsBox is an empty vertical space where the checkboxes will go
         VBox itemsBox = new VBox(8);
+
         for (String category : Constants.CATEGORIES) {
             itemsBox.getChildren().add(new Label(category));
             for (MenuItem item : menu) {
@@ -190,13 +136,13 @@ public class MainApp extends Application {
                 new Label("Select Items:"), scroll, submitButton);
         content.setPadding(new Insets(10));
         TitledPane panel = new TitledPane("Place Order", content);
-        // Doesnt allow user to fold the panel
         panel.setCollapsible(false);
-        // hands the finished panel back to start
         return panel;
 
     }
 
+
+    //a panel that shows the number of students in each queue
     private Node buildQueuePanel() {
         HBox row = new HBox(30);
         row.setPadding(new Insets(10));
@@ -215,6 +161,8 @@ public class MainApp extends Application {
 
     }
 
+
+    //a panel that shows the total students served and average wait time
     private Node buildStatsPanel() {
         totalServedLabel = new Label("0");
         avgWaitLabel = new Label("0.0 min");
@@ -231,6 +179,7 @@ public class MainApp extends Application {
 
     }
 
+
     // a panel that shows the log of orders
     private Node buildLogPanel() {
         logArea = new TextArea();
@@ -244,11 +193,12 @@ public class MainApp extends Application {
         panel.setMaxHeight(Double.MAX_VALUE);
         VBox.setVgrow(panel, Priority.ALWAYS); 
         return panel;
-}
+    }
 
+
+    // a control bar with start and stop buttons and a status label
     private Node buildControlBar() {
     startButton = new Button("Start Simulation");
-    // method in simulation that calls start()
     startButton.setOnAction(e -> handleStart());
     stopButton = new Button("Stop Simulation");
     stopButton.setOnAction(e -> handleStop());
@@ -261,16 +211,19 @@ public class MainApp extends Application {
     return bar;
     }
 
+
+    // Starts the simulation and updates the GUI accordingly
     private void handleStart() {
         simulation.startSimulation();
         timeline.play();
         startButton.setDisable(true);
-        //means that you can press the stop
         stopButton.setDisable(false);
         statusLabel.setText("Simulation Running...");
         
     }
 
+
+    // Stops the simulation, shows a summary alert, and resets the GUI
     private void handleStop() {
         simulation.stopSimulation();
         timeline.stop();
@@ -285,12 +238,11 @@ public class MainApp extends Application {
         alert.showAndWait();
     }
 
+
+    // Handles the submission of a new order from the form
     private void handleSubmit() {
         String studentId = Constants.STUDENT_ID_PREFIX + idField.getText().trim();
-        // LinkedHashMap keeps the order items are added
         Map<MenuItem, Integer> chosen = new LinkedHashMap<> ();
-        // Loop goes through tickOrder  which is in the order the student ticked
-        // so that counter sequence comes out correct
         for (MenuItem item : tickOrder) {
             chosen.put(item, spinners.get(item).getValue());
         }
@@ -307,7 +259,8 @@ public class MainApp extends Application {
 
     }
 
-    // Adds a new order entry to the log area at the top, so that the most recent order is always visible
+    
+    // Adds a new order entry to the log area at the top
     private void addToLog(Order order) {
         String entry = "Order " + order.getOrderId() + " placed for " + order.getStudent().getName()
         + " -- Items: " + order.getItemsOrdered()
@@ -316,6 +269,8 @@ public class MainApp extends Application {
         logArea.setScrollTop(0);
     }
 
+
+    // Updates the queue length labels and statistics labels
     private void refreshDisplay() {
         for (String category : Constants.CATEGORIES) {
             queueLabels.get(category).setText(String.valueOf(simulation.getQueueLength(category)));
@@ -324,7 +279,9 @@ public class MainApp extends Application {
         avgWaitLabel.setText(String.format("%.1f", simulation.getOverallAverageWaitingTime()) + " min");
 
     }
+    
 
+    // Clears the order form fields and resets checkboxes and spinners
     private void clearForm() {
         nameField.clear();
         idField.clear();
@@ -336,11 +293,31 @@ public class MainApp extends Application {
         }
     }
 
+    //pop-up alert to show error messages
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+
+    private List<MenuItem> createMenu() {
+        List<MenuItem> list = new ArrayList<>();
+        list.add(new MenuItem("M01", "Jollof Rice", 25.00, Constants.MEALS));
+        list.add(new MenuItem("M02", "Waakye", 22.00, Constants.MEALS));
+        list.add(new MenuItem("M03", "Fried Rice & Chicken", 30.00, Constants.MEALS));
+        list.add(new MenuItem("M04", "Banku & Tilapia", 35.00, Constants.MEALS));
+        list.add(new MenuItem("M05", "Water", 3.00, Constants.DRINKS));
+        list.add(new MenuItem("M06", "Sobolo", 8.00, Constants.DRINKS));
+        list.add(new MenuItem("M07", "Fruit Juice", 10.00, Constants.DRINKS));
+        list.add(new MenuItem("M08", "Lemonade", 8.00, Constants.DRINKS));
+        list.add(new MenuItem("M09", "Meat Pie", 12.00, Constants.PASTRIES));
+        list.add(new MenuItem("M10", "Doughnut", 5.00, Constants.PASTRIES));
+        list.add(new MenuItem("M11", "Sausage Roll", 8.00, Constants.PASTRIES));
+        list.add(new MenuItem("M12", "Chicken Pie", 14.00, Constants.PASTRIES));
+
+        return list;
     }
 
 }

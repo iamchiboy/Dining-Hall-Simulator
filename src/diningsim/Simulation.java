@@ -18,7 +18,7 @@ public class Simulation {
     private int clock;
     private boolean simulationRunning;
     private int totalStudentsServed;
-    private Set<String> activeStudentIds;  //stores IDs of students who have unfinished orders
+    private Set<String> activeStudentIds;  
 
 
     public Simulation (QueueManager queueManager){
@@ -61,7 +61,7 @@ public class Simulation {
         if(activeStudentIds.contains(id)){
             throw new IllegalArgumentException("Student" + id + " already has an order\n" +
                     "in a queue. Wait until it is finished.");}
-        //puts an order at the back of the queue of the counter it needs now
+        
         queueManager.routeOrder(order, clock);
         activeStudentIds.add(id);
 
@@ -132,8 +132,6 @@ public class Simulation {
                     .append("\n\n");
                     
         }
-
-        
         return report.toString();
     }
 

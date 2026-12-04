@@ -1,6 +1,5 @@
 package diningsim;
 
-
 /**
  * MealsCounter
  * Represents a counter in the dining hall that serves meals.
