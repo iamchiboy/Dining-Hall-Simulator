@@ -109,9 +109,6 @@ public class Simulation {
         return queueManager.getOverallAverageWaitingTime();
     }
 
-    public double getAverageWaitingTime(String type){
-        return queueManager.getCounter(type).calculateAverageWaitingTime();
-    }
 
     //builds the statistics reports
     public String getSummaryReport(){
@@ -134,12 +131,6 @@ public class Simulation {
         }
         return report.toString();
     }
-
-
-
-
-
-
 
 
 
