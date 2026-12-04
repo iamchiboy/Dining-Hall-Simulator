@@ -6,6 +6,7 @@ A JavaFX desktop application that models customer queues at the Akonor Cafeteria
 
 - JavaFX graphical interface with a place-order form, queue counters, statistics, order log, and simulation controls
 - 12-item cafeteria menu divided across three categories
+- "Load Sample Data" option that submits 30 predefined student orders for testing
 - Quantity selection from 1 to 10 for every menu item
 - Student name and student-ID validation
 - Prevention of duplicate active orders from the same student
@@ -25,6 +26,8 @@ A JavaFX desktop application that models customer queues at the Akonor Cafeteria
 5. Click **Start Simulation** to begin clock updates. Each 1-second timer tick advances the simulated clock by 1 minute.
 6. Observe live queue lengths, students served, average wait time, and the order log.
 7. Click **Stop Simulation** to pause the simulation and view the summary report.
+
+For a populated demonstration, click **Load Sample Data** before starting the simulation. This adds all 30 orders from `SampleData.ORDERS` and disables the sample-data button for the rest of the run.
 
 The order form is cleared after a successful submission. The order log retains submitted orders and inserts the newest entry at the top.
 
@@ -47,7 +50,7 @@ The order form is cleared after a successful submission. The order log retains s
 
 - Java JDK with JavaFX support
 - IntelliJ IDEA or another Java IDE configured for JavaFX
-- JavaFX libraries available on the IDE/module path
+- JavaFX libraries 
 
 The source package is `diningsim`, and the application's entry point is:
 
@@ -55,16 +58,47 @@ The source package is `diningsim`, and the application's entry point is:
 src/diningsim/MainApp.java
 ```
 
-## Running in IntelliJ IDEA
+## How to Launch
 
-1. Open `Dining-Hall-Simulator.iml` or open the project folder as an IntelliJ project.
-2. Mark `src` as a sources root if it is not detected automatically.
-3. Configure an SDK and add JavaFX to the project or module dependencies.
-4. Configure `diningsim.MainApp` as the run configuration main class.
-5. Add the JavaFX library/module path to the VM options as required by the installed Java and JavaFX setup.
-6. Run **MainApp**.
+Install and configure JavaFx before launching the application.
 
-The project does not currently include a Maven or Gradle build file, so the IDE or runtime must provide the JavaFX modules.
+1. Install a JDK. Java 17 or newer is recommended.
+2. Download a JavaFX SDK for the same Java major version you installed. Keep it in a convenient folder.
+3. Download the project folder and open it in your IDE.
+
+ In your terminal type : git clone https://github.com/iamchiboy/Dining-Hall-Simulator
+
+4. Confirm that `src/diningsim/MainApp.java` exists and that `diningsim.MainApp` is the application entry point.
+
+### Launch in Visual Studio Code
+
+1. Install the **Extension Pack for Java** from the VS Code Extensions panel.
+2. Open the project folder: **File → Open Folder**.
+3. Open `src/diningsim/MainApp.java`.
+4. Configure the JavaFX SDK as referenced libraries:
+   - Open **Java Projects** in the Explorer sidebar.
+   - Find **Referenced Libraries**.
+   - Add all JAR files from the JavaFX SDK's `lib` folder.
+5. Create `.vscode/launch.json` in the project folder. A configuration like this will launch the application:
+
+   ```json
+   {
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "diningsim.MainApp",
+            "vmArgs": "--module-path \"C:/Users/lucky/Desktop/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml",
+
+        }
+    ]
+   }
+   ```
+
+6. Replace module-path with the actual path to the `lib` folder in your JavaFX SDK.
+7. In VS Code, open **Run and Debug**, select **Launch Dining Hall Simulator**, and click **Run**.
+
 
 ## Validation and Warnings
 
@@ -83,9 +117,12 @@ Stopping the simulation pauses the timer and opens an information dialog contain
 
 - Simulated time
 - Total students served
+- Students served for each counter
 - Average wait time for each counter
 - Queue length for each counter
 - Overall average waiting time
+
+The counter statistics are also printed in the report in the order Meals, Drinks, and Pastries.
 
 ## Example
 
@@ -134,6 +171,7 @@ Dining-Hall-Simulator/
         ├── Order.java
         ├── PastriesCounter.java
         ├── QueueManager.java
+        ├── SampleData.java
         ├── Simulation.java
         └── Student.java
 ```
@@ -153,3 +191,4 @@ Dining-Hall-Simulator/
 | `PastriesCounter` | Calculates Pastries service time at 2 minutes per item |
 | `QueueManager` | Owns the three counters and routes orders between them |
 | `Simulation` | Owns the clock, active students, order submission, service progression, and reports |
+| `SampleData` | Defines the 12-item menu and 30 predefined orders for demonstration |
