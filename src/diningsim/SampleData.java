@@ -28,4 +28,38 @@ public class SampleData {
     }
 
 
+    public static final String[][] ORDERS = {
+        {"Kofi Mensah",    "STU-10000001", "M09:1", "M01:1"},           
+        {"Ama Owusu",      "STU-10000002", "M05:2"},                    
+        {"Kwame Boateng",  "STU-10000003", "M01:2", "M06:1"},           
+        {"Esi Asante",     "STU-10000004", "M10:3"},                    
+        {"Yaw Darko",      "STU-10000005", "M02:1"},                    
+        {"Abena Frimpong", "STU-10000006", "M05:1", "M09:2", "M04:1"},
+        {"Kojo Mensah",    "STU-10000007", "M03:1", "M07:1"},           
+        {"Akosua Owusu",   "STU-10000008", "M08:2"},                    
+        {"Kwabena Boateng","STU-10000009", "M04:2", "M06:1"},           
+        {"Efia Asante",    "STU-10000010", "M11:3"},                    
+        {"Yaw Darko",      "STU-10000011", "M02:2"},                    
+        {"Abena Frimpong", "STU-10000012", "M05:2", "M09:1", "M01:1"},
+        {"Kofi Mensah",    "STU-10000013", "M12:1", "M01:1"},           
+        {"Ama Owusu",      "STU-10000014", "M05:1"},                    
+        {"Kwame Boateng",  "STU-10000015", "M01:1", "M06:2"},           
+        {"Esi Asante",     "STU-10000016", "M10:2"},                    
+        {"Yaw Darko",      "STU-10000017", "M02:3"}, 
+        {"Abena Frimpong", "STU-10000018", "M05:1", "M09:1", "M04:2"},
+        {"Kojo Mensah",    "STU-10000019", "M03:2", "M07:1"},           
+        {"Akosua Owusu",   "STU-10000020", "M08:1"},                    
+        {"Kwabena Boateng","STU-10000021", "M04:1", "M06:2"},           
+        {"Efia Asante",    "STU-10000022", "M11:2"},                    
+        {"Yaw Darko",      "STU-10000023", "M02:1"},                    
+        {"Abena Frimpong", "STU-10000024", "M05:3", "M09:2", "M01:1"},
+        {"Kofi Mensah",    "STU-10000025", "M12:2", "M01:1"},           
+        {"Ama Owusu",      "STU-10000026", "M05:2"},                    
+        {"Kwame Boateng",  "STU-10000027", "M01:3", "M06:1"},           
+        {"Esi Asante",     "STU-10000028", "M10:1"},                    
+        {"Yaw Darko",      "STU-10000029", "M02:2"},                    
+        {"Abena Frimpong", "STU-10000030", "M05:1", "M09:3", "M04:1"}                   
+     };
+
+
 }
